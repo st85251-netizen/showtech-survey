@@ -1,0 +1,110 @@
+// 問卷題目（唯一來源）：問卷網頁與 questionnaire.md 都從這裡產生
+// type: single 單選 / multi 複選（max 為上限）/ scale 1–5 量表（items 為子題）/ text 簡答
+// show: 'client' 只給發案方、'vendor' 只給接案方；未填則都顯示
+
+export const CATEGORIES = ['影音軟體', '視訊軟體', '環控軟體', '活動公關', '互動遊戲軟體', '展覽活動', '導覽軟體'];
+
+export const SURVEY = {
+  title: '展演科技產業需求調查 2026',
+  intro: '約 3 分鐘、匿名填答。完成即可免費索取《2026 展演科技行情報告》，接案方另可優先加入首批廠商名單。',
+  sections: [
+    {
+      id: 'role',
+      title: '關於您',
+      questions: [
+        { id: 'respondent_type', type: 'single', required: true, label: '您在專案中通常是哪一方？',
+          options: [
+            { value: 'client', label: '發案方：委託廠商製作（會展、公關、博物館、品牌、政府機關…）' },
+            { value: 'vendor', label: '接案方：承接製作（軟體、互動、AV 整合、展覽製作…）' },
+            { value: 'both',   label: '兩者都有：會發包也會接案（例如活動公司）' },
+          ] },
+        { id: 'org_type', type: 'single', required: true, label: '貴單位屬於？',
+          options: ['會展 / 活動公司', '公關 / 廣告代理商', '博物館 / 美術館 / 科教館', '政府機關 / 公部門',
+                    '品牌企業（行銷部門）', '建設 / 商場 / 場館營運', '軟體 / 互動科技工作室', 'AV 系統整合商',
+                    '學校 / 研究單位', '其他'] },
+        { id: 'job_role', type: 'single', required: true, label: '您的角色？',
+          options: ['負責人 / 決策主管', '專案經理 / 承辦人', '採購 / 行政', '技術 / 設計人員', '其他'] },
+      ],
+    },
+    {
+      id: 'client',
+      show: 'client',
+      title: '發案經驗',
+      questions: [
+        { id: 'c_categories', type: 'multi', required: true, label: '過去一年曾發包哪些類型？（可複選）',
+          options: [...CATEGORIES, '以上都沒有'] },
+        { id: 'c_volume', type: 'single', required: true, label: '一年大約發包幾個相關案子？',
+          options: ['0 案', '1–2 案', '3–5 案', '6–10 案', '超過 10 案'] },
+        { id: 'c_budget', type: 'single', required: true, label: '單一案子常見預算？',
+          options: ['10 萬以下', '10–50 萬', '50–100 萬', '100–300 萬', '300–1,000 萬', '1,000 萬以上'] },
+        { id: 'c_sourcing', type: 'multi', label: '目前怎麼找廠商？（可複選）',
+          options: ['固定合作廠商', '同業或朋友介紹', '網路搜尋', '公開招標', '外包平台', '展會上認識', '其他'] },
+        { id: 'c_pains', type: 'multi', max: 3, required: true, label: '找廠商、做專案時最困擾的是？（最多選 3 項）',
+          options: ['找不到有經驗的廠商', '報價不透明、很難比較', '看不出真實實力（作品真假）', '交期延誤',
+                    '成品和預期落差大', '結案後沒人維護', '一個案子要整合多家廠商', '合約或付款糾紛'] },
+        { id: 'c_multi_vendor', type: 'single', label: '一個案子同時需要多種類型廠商（例如展覽＋互動＋導覽）的情況？',
+          options: ['經常', '偶爾', '很少', '從來沒有'] },
+        { id: 'c_criteria', type: 'multi', max: 3, label: '選廠商時最重視？（最多選 3 項）',
+          options: ['價格', '過去作品', '技術能力', '交期', '其他客戶評價', '售後維運', '地點近', '公司規模'] },
+        { id: 'c_next_project', type: 'single', label: '下一個相關專案預計什麼時候啟動？',
+          options: ['3 個月內', '3–6 個月', '6–12 個月', '還沒有規劃'] },
+      ],
+    },
+    {
+      id: 'vendor',
+      show: 'vendor',
+      title: '接案經驗',
+      questions: [
+        { id: 'v_categories', type: 'multi', required: true, label: '主要承接哪些類型？（可複選）', options: CATEGORIES },
+        { id: 'v_team', type: 'single', required: true, label: '團隊人數？',
+          options: ['1 人', '2–5 人', '6–20 人', '21–50 人', '50 人以上'] },
+        { id: 'v_deal_size', type: 'single', required: true, label: '單一案子常見金額？',
+          options: ['10 萬以下', '10–50 萬', '50–100 萬', '100–300 萬', '300–1,000 萬', '1,000 萬以上'] },
+        { id: 'v_sourcing', type: 'multi', label: '目前案源從哪裡來？（可複選）',
+          options: ['老客戶回購', '同業轉介', '公開招標', '外包平台', '網站 / 社群', '展會', '其他'] },
+        { id: 'v_capacity', type: 'single', required: true, label: '目前接案量大約是產能的多少？',
+          options: ['滿檔，還在排隊', '約 7–9 成', '約 4–6 成', '不到 4 成'] },
+        { id: 'v_pains', type: 'multi', max: 3, required: true, label: '經營上最困擾的是？（最多選 3 項）',
+          options: ['案源不穩定', '削價競爭', '需求不清、一直改規格', '尾款難收', '標案門檻高、文件繁瑣',
+                    '缺夥伴補足技術', '作品不容易被看見', '人才難找'] },
+        { id: 'v_tender', type: 'single', label: '參與政府標案的情況？',
+          options: ['經常投標', '偶爾投標', '想投但不熟流程', '沒有興趣'] },
+        { id: 'v_teaming', type: 'single', label: '願意和其他類型的廠商組隊接大案嗎？',
+          options: ['非常願意', '看案子', '不太願意'] },
+        { id: 'v_pricing', type: 'single', label: '如果平台能帶來合適案源，可以接受哪種收費？',
+          options: ['成交抽成 3–5%', '成交抽成 5–10%', '月費 1,000–3,000 元', '月費 3,000 元以上', '只接受免費'] },
+      ],
+    },
+    {
+      id: 'features',
+      title: '平台功能',
+      questions: [
+        { id: 'f_client', type: 'scale', show: 'client', label: '以下功能對您有多大吸引力？（1 = 沒興趣，5 = 非常需要）',
+          items: ['一次推薦整組團隊（展覽＋互動＋導覽…）', '經驗證的作品集與客戶評價', '多家匿名報價比較',
+                  '平台代管款項、依進度撥款', '市場行情價參考', '結案後的維運媒合'] },
+        { id: 'f_vendor', type: 'scale', show: 'vendor', label: '以下功能對您有多大吸引力？（1 = 沒興趣，5 = 非常需要）',
+          items: ['主動推薦符合條件的案子', '每週政府標案情報', '找夥伴組隊投大案', '平台代收款、保障尾款',
+                  '專屬作品集曝光頁', '市場行情價參考'] },
+        { id: 'f_wish', type: 'text', label: '還希望平台幫您解決什麼問題？（選填）', placeholder: '例如：希望能看到同類案子的真實成交價' },
+      ],
+    },
+    {
+      id: 'contact',
+      title: '索取報告（選填）',
+      note: '留下聯絡方式，報告完成後寄給您。資料僅用於本調查與平台服務通知，不會提供給第三方。',
+      questions: [
+        { id: 'company_name', type: 'text', label: '公司 / 單位名稱' },
+        { id: 'contact_name', type: 'text', label: '您的稱呼' },
+        { id: 'email', type: 'email', label: 'Email' },
+        { id: 'phone_or_line', type: 'text', label: '電話或 LINE ID' },
+        { id: 'opt_in', type: 'multi', label: '我願意：',
+          options: [
+            { value: 'report', label: '收到《2026 展演科技行情報告》' },
+            { value: 'interview', label: '接受 20 分鐘線上訪談（可獲得報告完整版）' },
+            { value: 'early_vendor', label: '成為首批入駐廠商（前 6 個月免費精選曝光）', show: 'vendor' },
+            { value: 'early_client', label: '平台上線時優先試用免費媒合', show: 'client' },
+          ] },
+      ],
+    },
+  ],
+};

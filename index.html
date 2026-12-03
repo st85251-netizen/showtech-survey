@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>展演科技需求調查</title>
+<meta name="description" content="3 分鐘填答，免費索取《2026 展演科技行情報告》">
+<meta property="og:title" content="展演科技產業需求調查 2026">
+<meta property="og:description" content="3 分鐘填答，免費索取《2026 展演科技行情報告》">
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #141a2e; --muted: #5d6680; --line: #dfe3ee;
+    --accent: #0e9fbf; --accent-ink: #ffffff; --accent-soft: #e2f6fb; --hot: #9b4dff;
+    --danger: #c63a3a; --hero-a: #0b1020; --hero-b: #1b1446;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0f1c; --card: #141a2c; --ink: #e9ecf5; --muted: #9aa3bd; --line: #262e46;
+            --accent: #22c4e6; --accent-ink: #061018; --accent-soft: #10323d; --danger: #ff7a7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
+  .hero { background: radial-gradient(120% 140% at 0% 0%, #1a4a7a 0%, transparent 55%),
+                      radial-gradient(120% 140% at 100% 0%, #5b2a9e 0%, transparent 55%),
+                      linear-gradient(160deg, var(--hero-a), var(--hero-b));
+          color: #fff; padding: 40px 16px 72px; }
+  .hero-inner, main { max-width: 680px; margin: 0 auto; }
+  .eyebrow { display: inline-block; font-size: 13px; letter-spacing: .08em; padding: 4px 10px;
+             border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #bfefff; }
+  h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.25; margin: 14px 0 10px; }
+  .hero p { margin: 0; color: #d6dcf0; }
+  .perks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .perks li { background: rgba(255,255,255,.1); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+  main { margin-top: -44px; padding: 0 16px 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 20px;
+          box-shadow: 0 10px 30px rgba(10,20,50,.08); }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--hot));
+                    transition: width .3s; }
+  .step-label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  fieldset { border: 0; margin: 22px 0 0; padding: 0; }
+  legend { font-weight: 700; margin-bottom: 10px; padding: 0; }
+  legend .req { color: var(--danger); margin-left: 4px; }
+  legend .hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px;
+         padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt input { margin-top: 5px; accent-color: var(--accent); flex: none; }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+  .scale-row { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .scale-row:last-child { border-bottom: 0; }
+  .scale-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale-btns label { text-align: center; border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 0;
+                      cursor: pointer; font-weight: 700; }
+  .scale-btns input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale-btns label:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .scale-btns label:has(input:focus-visible) { outline: 2px solid var(--hot); outline-offset: 2px; }
+  .scale-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  input[type=text], input[type=email], textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  input[type=text]:focus, input[type=email]:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .err { color: var(--danger); font-size: 14px; margin-top: 6px; display: none; }
+  fieldset.invalid .err { display: block; }
+  .nav { display: flex; gap: 10px; margin-top: 28px; }
+  button { font: inherit; font-weight: 700; border-radius: 10px; padding: 12px 18px; cursor: pointer; border: 0; }
+  .primary { flex: 1; background: linear-gradient(90deg, var(--accent), var(--hot)); color: #fff; }
+  .ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .hp { position: absolute; left: -9999px; }
+  .test-banner { background: #fff3cd; color: #6b4e00; border-radius: 8px; padding: 8px 12px; font-size: 14px;
+                 margin-bottom: 14px; }
+  .done { text-align: center; padding: 20px 0; }
+  .done .big { font-size: 48px; }
+  .privacy { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">2026 產業調查</span>
+    <h1 id="title">展演科技產業需求調查</h1>
+    <p id="intro"></p>
+    <ul class="perks">
+      <li>⏱ 約 3 分鐘</li>
+      <li>📊 免費行情報告</li>
+      <li>🚀 首批廠商 6 個月免費曝光</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <form class="card" id="form" novalidate>
+    <div id="test-banner" class="test-banner" hidden>測試模式：尚未設定 Supabase，答案只會顯示在瀏覽器 console。</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="step-label" id="step-label"></div>
+    <div id="step"></div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="nav">
+      <button type="button" class="ghost" id="back">上一步</button>
+      <button type="submit" class="primary" id="next">下一步</button>
+    </div>
+  </form>
+  <p class="privacy">匿名填答；聯絡資料僅用於寄送報告與平台通知，不提供給第三方。</p>
+</main>
+
+<script type="module">
+import { SURVEY } from './questions.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+
+const $ = (id) => document.getElementById(id);
+const testMode = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+$('test-banner').hidden = !testMode;
+$('title').textContent = SURVEY.title;
+$('intro').textContent = SURVEY.intro;
+
+const params = new URLSearchParams(location.search);
+const answers = {};
+let stepIdx = 0;
+
+const role = () => answers.respondent_type || 'client';   // 未選擇前先以一般路徑（4 部分）計算進度
+const visible = (item) => !item.show || role() === 'both' || role() === item.show;
+const steps = () => SURVEY.sections.filter(visible);
+const optVal = (o) => (typeof o === 'string' ? o : o.value);
+const optLabel = (o) => (typeof o === 'string' ? o : o.label);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function renderQuestion(q) {
+  const req = q.required ? '<span class="req">*</span>' : '';
+  const hint = q.max ? `<span class="hint">最多 ${q.max} 項</span>` : '';
+  let body = '';
+  if (q.type === 'single' || q.type === 'multi') {
+    const kind = q.type === 'single' ? 'radio' : 'checkbox';
+    const cur = answers[q.id];
+    body = '<div class="opts">' + q.options.filter(visible).map((o) => {
+      const v = optVal(o);
+      const checked = kind === 'radio' ? cur === v : (cur || []).includes(v);
+      return `<label class="opt"><input type="${kind}" name="${q.id}" value="${esc(v)}" ${checked ? 'checked' : ''}>
+              <span>${esc(optLabel(o))}</span></label>`;
+    }).join('') + '</div>';
+  } else if (q.type === 'scale') {
+    const cur = answers[q.id] || {};
+    body = q.items.map((it, i) => `<div class="scale-row"><div>${esc(it)}</div><div class="scale-btns">` +
+      [1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${q.id}__${i}" value="${n}"
+        ${cur[it] === n ? 'checked' : ''} aria-label="${esc(it)} ${n} 分">${n}</label>`).join('') +
+      '</div></div>').join('') + '<div class="scale-legend"><span>1 沒興趣</span><span>5 非常需要</span></div>';
+  } else {
+    const t = q.type === 'email' ? 'email' : 'text';
+    body = `<input type="${t}" name="${q.id}" value="${esc(answers[q.id] || '')}" placeholder="${esc(q.placeholder || '')}"
+            ${t === 'email' ? 'autocomplete="email" inputmode="email"' : ''} maxlength="200">`;
+  }
+  return `<fieldset data-q="${q.id}"><legend>${esc(q.label)}${req}${hint}</legend>${body}
+          <div class="err">${q.type === 'email' ? '請輸入正確的 Email' : '請回答這一題'}</div></fieldset>`;
+}
+
+function render() {
+  const all = steps();
+  const s = all[stepIdx];
+  $('step').innerHTML = `<h2>${esc(s.title)}</h2>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}` +
+    s.questions.filter(visible).map(renderQuestion).join('');
+  $('bar').style.width = `${(stepIdx / all.length) * 100}%`;
+  $('step-label').textContent = `第 ${stepIdx + 1} / ${all.length} 部分`;
+  $('back').style.visibility = stepIdx === 0 ? 'hidden' : 'visible';
+  $('next').textContent = stepIdx === all.length - 1 ? '送出問卷' : '下一步';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 複選上限：達上限後停用其他未勾選項目
+$('step').addEventListener('change', (e) => {
+  const q = SURVEY.sections.flatMap((s) => s.questions).find((x) => x.id === e.target.name);
+  if (!q?.max) return;
+  const boxes = [...document.querySelectorAll(`input[name="${q.id}"]`)];
+  const n = boxes.filter((b) => b.checked).length;
+  boxes.forEach((b) => { b.disabled = !b.checked && n >= q.max; });
+});
+
+function collect() {
+  let ok = true;
+  for (const q of steps()[stepIdx].questions.filter(visible)) {
+    const fs = document.querySelector(`fieldset[data-q="${q.id}"]`);
+    let v;
+    if (q.type === 'single') v = document.querySelector(`input[name="${q.id}"]:checked`)?.value;
+    else if (q.type === 'multi') v = [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map((b) => b.value);
+    else if (q.type === 'scale') {
+      v = {};
+      q.items.forEach((it, i) => {
+        const c = document.querySelector(`input[name="${q.id}__${i}"]:checked`);
+        if (c) v[it] = Number(c.value);
+      });
+    } else v = document.querySelector(`input[name="${q.id}"]`).value.trim();
+
+    const empty = v == null || v === '' || (Array.isArray(v) && !v.length) || (q.type === 'scale' && !Object.keys(v).length);
+    const badEmail = q.type === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    const bad = (q.required && empty) || badEmail;
+    fs.classList.toggle('invalid', bad);
+    if (bad) ok = false;
+    if (empty) delete answers[q.id]; else answers[q.id] = v;
+  }
+  if (!ok) document.querySelector('fieldset.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return ok;
+}
+
+async function submit() {
+  if (document.querySelector('input[name=website]').value) return true;   // 機器人
+  // 只保留目前角色看得到的題目（使用者中途改角色時清掉另一邊的答案）
+  const keep = new Set(steps().flatMap((s) => s.questions.filter(visible).map((q) => q.id)));
+  const contactKeys = ['company_name', 'contact_name', 'email', 'phone_or_line', 'opt_in'];
+  const survey = Object.fromEntries(Object.entries(answers).filter(([k]) => keep.has(k) && !contactKeys.includes(k)));
+  const row = {
+    respondent_type: answers.respondent_type,
+    org_type: answers.org_type,
+    answers: survey,
+    company_name: answers.company_name || null,
+    contact_name: answers.contact_name || null,
+    email: answers.email || null,
+    phone_or_line: answers.phone_or_line || null,
+    opt_in: answers.opt_in || [],
+    utm_source: params.get('utm_source'),
+    utm_campaign: params.get('utm_campaign'),
+  };
+  if (testMode) { console.log('問卷答案（測試模式）', row); return true; }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/survey_responses`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+               'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return true;
+}
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!collect()) return;
+  if (stepIdx < steps().length - 1) { stepIdx++; render(); return; }
+  $('next').disabled = true; $('next').textContent = '送出中…';
+  try {
+    await submit();
+    $('bar').style.width = '100%';
+    const thanks = answers.opt_in?.length || answers.email
+      ? '我們會在報告完成後寄給您。' : '若想索取報告，歡迎之後再留下 Email。';
+    $('form').innerHTML = `<div class="done"><div class="big">🎉</div><h2>感謝您的填答！</h2>
+      <p class="note">${thanks}</p></div>`;
+  } catch (err) {
+    console.error(err);
+    $('next').disabled = false; $('next').textContent = '送出問卷';
+    alert('送出失敗，請稍後再試一次。');
+  }
+});
+$('back').addEventListener('click', () => { collect(); if (stepIdx > 0) { stepIdx--; render(); } });
+
+render();
+</script>
+</body>
+</html>
